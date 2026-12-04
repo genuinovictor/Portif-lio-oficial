@@ -1,109 +1,294 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio - João Victor Genuino da Silva</title>
-    <link rel="stylesheet" href="styles.css">
-    <script defer src="script.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>João Victor Genuino | Desenvolvedor Full Stack & Dados</title>
+  <meta name="description" content="Portfólio de João Victor Genuino da Silva: sistemas web full stack com Django, Vue, Next.js e análise de dados com SQL e BI.">
+  <meta name="theme-color" content="#0a0c10">
+  <meta property="og:title" content="João Victor Genuino | Desenvolvedor Full Stack & Dados">
+  <meta property="og:description" content="Sistemas web completos e análises de dados que viram decisão.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0c10'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%237cf0c5'%3EJV%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="menu-toggle">☰</div>
-            <ul>
-                <li><a href="#about">Sobre</a></li>
-                <li><a href="#projects">Projetos</a></li>
-                <li><a href="#technologies">Tecnologias</a></li>
-                <li><a href="#contact">Contato</a></li>
-            </ul>
-        </nav>
-    </header>
-    <section id="hero">
-        <p>Olá, me chamo João.</p>
-        <h1>Bem-vindo ao Meu Portfólio</h1>
-        <p>Desenvolvedor Fullstack</p>
-    </section>
-    <section id="about">
-        <div class="about-container">
-            <div class="about-img">
-                <img src="imagens/teste.png" alt="Foto de João" />
-            </div>
-            <div class="about-text">
-                <h2>Sobre Mim</h2>
-                <p>
-                    Olá, eu sou João Victor Genuino da Silva, Desenvolvedor Full Stack apaixonado por tecnologia, capaz de criar aplicações completas e funcionais, do front-end ao back-end. Com conhecimento em diversas linguagens e frameworks modernos, como React, Node.js, e bancos de dados relacionais e não-relacionais. Comprometido em entregar soluções eficientes, escaláveis e com foco na experiência do usuário.
-                </p>
-            </div>
-        </div>
-    </section>
-    <section id="projects">
-        <h2>Projetos</h2>
-        <div class="projects-container">
-            <div id="project1" class="project">
-                <img src="imagens/01.jpg" alt="Projeto 1" />
-                <h3>Projeto 1</h3>
-            </div>
-            <div id="project2" class="project">
-                <img src="imagens/02.jpg" alt="Projeto 2" />
-                <h3>Projeto 2</h3>
-            </div>
-        </div>
-        <!-- Modal para Detalhes dos Projetos -->
-<div id="projectModal" class="modal">
-    <div class="modal-content">
-        <span id="closeModal" class="close">&times;</span>
-        <div id="modalContent"></div>
-    </div>
-</div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
 
-    </section>
-    <section id="technologies">
-        <h2>Tecnologias</h2>
-        <div class="technologies-icons">
-            <div class="tech-item" data-tooltip="HTML5">
-                <i class="fab fa-html5"></i>
-            </div>
-            <div class="tech-item" data-tooltip="CSS3">
-                <i class="fab fa-css3-alt"></i>
-            </div>
-            <div class="tech-item" data-tooltip="JavaScript">
-                <i class="fab fa-js"></i>
-            </div>
-            <div class="tech-item" data-tooltip="React">
-                <i class="fab fa-react"></i>
-            </div>
-            <div class="tech-item" data-tooltip="TypeScript">
-                <i class="fab fa-typescript"></i>
-            </div>
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a href="#inicio" class="brand" aria-label="Início">
+        <span class="brand-mark">JV</span>
+        <span class="brand-name">João Victor Genuino</span>
+      </a>
+      <nav aria-label="Principal">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#contato" class="nav-cta">Contato</a></li>
+        </ul>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow reveal"><span class="dot"></span>Disponível para novos projetos e oportunidades</p>
+          <h1 class="reveal">Sistemas web completos e dados que viram <span class="hl">decisão</span>.</h1>
+          <p class="lead reveal">
+            Sou <strong>João Victor Genuino</strong>, desenvolvedor full stack e analista de dados na Paraíba.
+            Construo plataformas do banco de dados à interface, com Django, Vue, Next.js e SQL, para gente de verdade usar no dia a dia.
+          </p>
+          <div class="hero-actions reveal">
+            <a href="#projetos" class="btn btn-primary">Ver projetos
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#contato" class="btn btn-ghost">Falar comigo</a>
+          </div>
+          <dl class="stats reveal">
+            <div><dt>5</dt><dd>projetos reais</dd></div>
+            <div><dt>2</dt><dd>sistemas para a EMPAER</dd></div>
+            <div><dt>ADS</dt><dd>+ pós em BI</dd></div>
+          </dl>
         </div>
-    </section>
-    <footer id="contact">
-        <h2>Contato</h2>
-        <p>Entre em contato comigo através dos links abaixo:</p>
-        <div class="contact-links">
-            <div class="contact-item">
-                <i class="fas fa-envelope"></i>
-                <a href="mailto:victorgenuino@gmail.com">victorgenuino@gmail.com</a>
-            </div>
-            <div class="contact-item">
-                <i class="fab fa-linkedin"></i>
-                <a href="https://www.linkedin.com/in/victor-genuino-a97216171" target="_blank">LinkedIn</a>
-            </div>
-            <div class="contact-item">
-                <i class="fab fa-github"></i>
-                <a href="https://github.com/genuinovictor" target="_blank">GitHub</a>
-            </div>
-            <div class="contact-item">
-                <i class="fas fa-download"></i>
-                <a href="curriculo.pdf" download>Baixar Currículo</a>
-            </div>
-            
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="code-card">
+            <div class="code-top"><span></span><span></span><span></span><em>joao.ts</em></div>
+<pre><code><span class="k">const</span> <span class="v">joao</span> = {
+  <span class="p">papel</span>: <span class="s">'Full stack + Dados'</span>,
+  <span class="p">formacao</span>: <span class="s">'ADS · pós em BI'</span>,
+  <span class="p">backend</span>: [<span class="s">'Django'</span>, <span class="s">'Node'</span>],
+  <span class="p">frontend</span>: [<span class="s">'Vue'</span>, <span class="s">'Next.js'</span>],
+  <span class="p">dados</span>: [<span class="s">'SQL'</span>, <span class="s">'BI'</span>],
+  <span class="p">disponivel</span>: <span class="b">true</span>,
+};</code></pre>
+          </div>
+          <div class="float-card fc-1">
+            <span class="fc-dot"></span>
+            <code>5 projetos reais</code>
+          </div>
+          <div class="float-card fc-2">
+            <svg viewBox="0 0 64 24"><polyline points="0,20 10,16 20,18 30,10 40,12 50,5 64,3"/></svg>
+            <span>SQL · BI</span>
+          </div>
         </div>
-    </footer>
-    <footer class="footer">
-        <p>&copy; 2024 João Victor Genuino da Silva. Todos os direitos reservados.</p>
-    </footer>
+      </div>
+    </section>
+
+    <!-- ================= PROJETOS ================= -->
+    <section class="section" id="projetos">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">01 / Projetos</p>
+          <h2>O que eu construí</h2>
+          <p>Projetos reais, em uso ou em desenvolvimento ativo. Alguns são sistemas de clientes, por isso o código fica em repositório privado.</p>
+        </div>
+
+        <div class="filters reveal" role="tablist" aria-label="Filtrar projetos">
+          <button class="filter active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+          <button class="filter" data-filter="web" role="tab" aria-selected="false">Sistemas web</button>
+          <button class="filter" data-filter="dados" role="tab" aria-selected="false">Dados</button>
+        </div>
+
+        <div class="projects">
+
+          <!-- Conecta PRODES -->
+          <article class="project featured reveal" data-cat="web">
+            <div class="p-visual v-calendar" aria-hidden="true">
+              <div class="win"><span></span><span></span><span></span></div>
+              <div class="cal">
+                <i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i>
+                <i></i><i class="on b"></i><i></i><i></i><i class="on"></i><i></i><i></i>
+                <i></i><i></i><i></i><i class="on b"></i><i></i><i></i><i></i>
+                <i class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i>
+              </div>
+              <div class="ticket"><b>#1042</b> Visita técnica<span>Em andamento</span></div>
+            </div>
+            <div class="p-body">
+              <div class="p-meta"><span class="badge live">No ar</span><span class="year">2026</span></div>
+              <h3>Conecta PRODES</h3>
+              <p>Sistema de gestão do PRODES-PB (EMPAER) com login único: equipes e metas dos 8 subprojetos, helpdesk de visitas técnicas para produtores rurais, agenda compartilhada, diárias e reserva de veículos. Cinco perfis de acesso com regras de permissão próprias.</p>
+              <ul class="tags"><li>Django</li><li>DRF</li><li>JWT</li><li>Vue 3</li><li>Vite</li><li>Pinia</li><li>PostgreSQL</li></ul>
+              <div class="p-links">
+                <a href="https://conectaprodes.vercel.app" target="_blank" rel="noopener" class="link">Ver ao vivo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                <span class="private">Código privado</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- RH PRODES -->
+          <article class="project reveal" data-cat="web dados">
+            <div class="p-visual v-dash" aria-hidden="true">
+              <div class="win"><span></span><span></span><span></span></div>
+              <div class="kpis"><b>270</b><b>73</b><b>36</b></div>
+              <div class="bars"><i style="--h:60%"></i><i style="--h:85%"></i><i style="--h:45%"></i><i style="--h:70%"></i><i style="--h:95%"></i><i style="--h:55%"></i></div>
+            </div>
+            <div class="p-body">
+              <div class="p-meta"><span class="badge">Uso interno</span><span class="year">2026</span></div>
+              <h3>RH PRODES</h3>
+              <p>Gestão de bolsistas do PRODES-PB: cadastro único, lotação nas 36 unidades da EMPAER, ocorrências, painel com indicadores, mapa interativo da Paraíba, importação de planilha CSV e relatórios em Excel e PDF. Dados bancários criptografados e trilha de auditoria.</p>
+              <ul class="tags"><li>Django</li><li>DRF</li><li>Vue 3</li><li>Tailwind</li><li>Chart.js</li><li>Leaflet</li><li>Docker</li></ul>
+              <div class="p-links"><span class="private">Código privado</span></div>
+            </div>
+          </article>
+
+          <!-- Videira -->
+          <article class="project reveal" data-cat="web">
+            <div class="p-visual v-setlist" aria-hidden="true">
+              <div class="win"><span></span><span></span><span></span></div>
+              <div class="row"><em>1</em><span></span><b>G</b></div>
+              <div class="row"><em>2</em><span></span><b>D</b></div>
+              <div class="row warn"><em>3</em><span></span><b>A</b></div>
+              <div class="row"><em>4</em><span></span><b>E</b></div>
+            </div>
+            <div class="p-body">
+              <div class="p-meta"><span class="badge dev">Em desenvolvimento</span><span class="year">2026</span></div>
+              <h3>Videira</h3>
+              <p>Plataforma para ministérios de louvor: escalas de culto com detector de conflitos de disponibilidade, repertório com tons e divisão vocal, gestão da equipe por papéis, convites e resumos via WhatsApp e suporte a PWA no celular.</p>
+              <ul class="tags"><li>Next.js 14</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li><li>Tailwind</li><li>Vercel Cron</li></ul>
+              <div class="p-links"><span class="private">Código privado</span></div>
+            </div>
+          </article>
+
+          <!-- Portfólio de dados -->
+          <article class="project reveal" data-cat="dados">
+            <div class="p-visual v-line" aria-hidden="true">
+              <div class="win"><span></span><span></span><span></span></div>
+              <svg viewBox="0 0 200 90" preserveAspectRatio="none">
+                <path class="area" d="M0,80 L20,70 L40,72 L60,55 L80,60 L100,40 L120,45 L140,28 L160,32 L180,15 L200,12 L200,90 L0,90Z"/>
+                <polyline points="0,80 20,70 40,72 60,55 80,60 100,40 120,45 140,28 160,32 180,15 200,12"/>
+                <polyline class="fc" points="140,28 160,26 180,14 200,8"/>
+              </svg>
+            </div>
+            <div class="p-body">
+              <div class="p-meta"><span class="badge live">No ar</span><span class="year">2026</span></div>
+              <h3>Laboratório de análise de dados</h3>
+              <p>21 tipos de gráfico e 7 análises interativas que rodam no navegador: painel executivo, retenção por coorte, segmentação RFM, previsão de receita, teste A/B, pipeline de qualidade de dados e um gerador de consultas SQL.</p>
+              <ul class="tags"><li>JavaScript</li><li>SVG</li><li>SQL</li><li>Estatística</li><li>BI</li></ul>
+              <div class="p-links">
+                <a href="dados/" class="link">Abrir laboratório <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                <a href="https://github.com/genuinovictor/portif-lio-final" target="_blank" rel="noopener" class="link muted">Código</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- TCLE UNIPÊ -->
+          <article class="project reveal" data-cat="web">
+            <div class="p-visual v-doc" aria-hidden="true">
+              <div class="win"><span></span><span></span><span></span></div>
+              <div class="doc"><span></span><span></span><span class="s"></span><span></span><span class="s"></span></div>
+              <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Li e concordo</div>
+            </div>
+            <div class="p-body">
+              <div class="p-meta"><span class="badge live">No ar</span><span class="year">2026</span></div>
+              <h3>TCLE de pesquisa · UNIPÊ</h3>
+              <p>Site do Termo de Consentimento de uma pesquisa acadêmica sobre processamento auditivo central. Cada aceite é registrado numa planilha do Google Sheets via Apps Script antes de liberar o PDF do termo.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Apps Script</li><li>Google Sheets</li></ul>
+              <div class="p-links">
+                <a href="https://projeto-giselle.vercel.app" target="_blank" rel="noopener" class="link">Ver ao vivo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                <a href="https://github.com/genuinovictor/projeto-giselle" target="_blank" rel="noopener" class="link muted">Código</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STACK ================= -->
+    <section class="section alt" id="stack">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">02 / Stack</p>
+          <h2>Ferramentas que uso nos projetos</h2>
+          <p>Tudo o que aparece aqui está em pelo menos um dos projetos acima.</p>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-card reveal">
+            <h3><span class="ic">◧</span>Front-end</h3>
+            <ul class="chips"><li>Vue 3</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Tailwind CSS</li><li>Pinia</li><li>Vite</li></ul>
+          </div>
+          <div class="stack-card reveal">
+            <h3><span class="ic">◨</span>Back-end</h3>
+            <ul class="chips"><li>Python</li><li>Django</li><li>Django REST</li><li>Node.js</li><li>Prisma</li><li>JWT</li><li>OpenAPI</li></ul>
+          </div>
+          <div class="stack-card reveal">
+            <h3><span class="ic">◩</span>Dados & BI</h3>
+            <ul class="chips"><li>SQL</li><li>PostgreSQL</li><li>Modelagem de dados</li><li>Chart.js</li><li>Leaflet</li><li>Excel / openpyxl</li><li>Estatística</li></ul>
+          </div>
+          <div class="stack-card reveal">
+            <h3><span class="ic">◪</span>Infra & entrega</h3>
+            <ul class="chips"><li>Docker</li><li>Nginx</li><li>Gunicorn</li><li>Vercel</li><li>Neon</li><li>Git & GitHub</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOBRE ================= -->
+    <section class="section" id="sobre">
+      <div class="wrap about">
+        <div class="sec-head reveal">
+          <p class="kicker">03 / Sobre</p>
+          <h2>Do banco de dados à tela, com foco em quem usa</h2>
+        </div>
+        <div class="about-body reveal">
+          <p>Sou formado em <strong>Análise e Desenvolvimento de Sistemas</strong> e curso pós-graduação em <strong>Business Intelligence</strong>. Essa combinação define como trabalho: construo o sistema inteiro e cuido para que os dados que ele gera sejam confiáveis e fáceis de ler.</p>
+          <p>Hoje desenvolvo sistemas para o PRODES-PB, na EMPAER, que organizam equipes, bolsistas e atendimentos a produtores rurais em toda a Paraíba. Gosto de regras de negócio bem definidas, permissões claras e telas que não precisam de manual.</p>
+          <ul class="principles">
+            <li><b>Começo pela pergunta.</b> A ferramenta vem depois da decisão que o sistema precisa apoiar.</li>
+            <li><b>Segurança não é extra.</b> Perfis de acesso, dados sensíveis criptografados e auditoria desde o início.</li>
+            <li><b>Dado sem validação é opinião.</b> Qualidade é checada antes de qualquer número chegar a um painel.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTATO ================= -->
+    <section class="section" id="contato">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <p class="kicker">04 / Contato</p>
+          <h2>Vamos construir algo juntos?</h2>
+          <p>Estou aberto a oportunidades como desenvolvedor full stack ou analista de dados, e a projetos sob medida. A forma mais rápida de falar comigo é por e-mail ou WhatsApp.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:victorgenuino@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              victorgenuino@gmail.com
+            </a>
+            <button class="btn btn-ghost copy" data-copy="victorgenuino@gmail.com" type="button">Copiar e-mail</button>
+          </div>
+          <ul class="socials">
+            <li><a href="https://wa.me/5583999134468" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7l-4.2 1 1.1-4A8 8 0 1 1 20 12Z"/></svg>WhatsApp</a></li>
+            <li><a href="https://www.linkedin.com/in/victor-genuino-a97216171" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a></li>
+            <li><a href="https://github.com/genuinovictor" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> João Victor Genuino da Silva</p>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

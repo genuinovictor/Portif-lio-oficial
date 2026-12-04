@@ -1,63 +1,85 @@
-// Função para animações de rolagem suave
-document.querySelectorAll('nav ul li a').forEach(link => {
-    link.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        target.scrollIntoView({ behavior: 'smooth' });
+document.documentElement.classList.add('js');
+
+// Nav: fundo ao rolar
+const nav = document.querySelector('.nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// Menu mobile
+const toggle = document.getElementById('menuToggle');
+const links = document.getElementById('navLinks');
+toggle.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+});
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  links.classList.remove('open');
+  toggle.setAttribute('aria-expanded', 'false');
+}));
+
+// Animação de entrada
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     });
-});
-
-// Alternância do menu em dispositivos móveis
-const menuToggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('nav ul');
-
-menuToggle?.addEventListener('click', () => {
-    nav.classList.toggle('active');
-});
-
-// Função para abrir o modal (aba) com informações do projeto
-const project1 = document.getElementById('project1');
-const project2 = document.getElementById('project2');
-const modal = document.getElementById('projectModal');
-const modalContent = document.getElementById('modalContent');
-const closeModal = document.getElementById('closeModal');
-
-// Dados do projeto
-const projectInfo = {
-    project1: {
-        title: 'Projeto 1',
-        description: 'Este é o projeto 1. Ele envolveu a construção de uma aplicação interativa usando tecnologias como HTML, CSS e JavaScript.',
-        details: 'Detalhes adicionais sobre o projeto 1: Ele inclui funcionalidades de interação com o usuário e um design moderno.'
-    },
-    project2: {
-        title: 'Projeto 2',
-        description: 'Este é o projeto 2. Ele é baseado em uma aplicação web dinâmica usando React e Node.js.',
-        details: 'Detalhes adicionais sobre o projeto 2: A aplicação permite que os usuários se cadastrem e interajam com conteúdo gerado em tempo real.'
-    }
-};
-
-// Função para abrir o modal com os detalhes do projeto
-function openModal(project) {
-    modal.style.display = "block";
-    modalContent.innerHTML = `
-        <h3>${project.title}</h3>
-        <p>${project.description}</p>
-        <p><strong>Mais Detalhes:</strong> ${project.details}</p>
-    `;
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => io.observe(el));
+} else {
+  reveals.forEach(el => el.classList.add('in'));
 }
 
-// Função para fechar o modal
-closeModal.addEventListener('click', () => {
-    modal.style.display = "none";
-});
+// Link ativo na navegação
+const sections = ['projetos', 'stack', 'sobre', 'contato'].map(id => document.getElementById(id));
+const navAnchors = links.querySelectorAll('a');
+if ('IntersectionObserver' in window) {
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => s && spy.observe(s));
+}
 
-// Adicionar evento de clique nas imagens dos projetos para abrir o modal
-project1.addEventListener('click', () => openModal(projectInfo.project1));
-project2.addEventListener('click', () => openModal(projectInfo.project2));
+// Filtro de projetos
+const filters = document.querySelectorAll('.filter');
+const projects = document.querySelectorAll('.project');
+filters.forEach(btn => btn.addEventListener('click', () => {
+  const f = btn.dataset.filter;
+  filters.forEach(b => {
+    b.classList.toggle('active', b === btn);
+    b.setAttribute('aria-selected', String(b === btn));
+  });
+  projects.forEach(p => {
+    const show = f === 'all' || p.dataset.cat.split(' ').includes(f);
+    p.classList.toggle('hidden', !show);
+    // o destaque ocupa a linha toda apenas quando todos aparecem
+    if (p.classList.contains('featured')) p.style.gridColumn = f === 'all' ? '' : 'auto';
+  });
+}));
 
-// Fechar o modal ao clicar fora da área do modal
-window.addEventListener('click', (e) => {
-    if (e.target === modal) {
-        modal.style.display = "none";
-    }
-});
+// Brilho que segue o mouse nos cards
+projects.forEach(card => card.addEventListener('pointermove', e => {
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  card.style.setProperty('--my', `${e.clientY - r.top}px`);
+}));
+
+// Copiar e-mail
+const toast = document.getElementById('toast');
+document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(btn.dataset.copy);
+    toast.textContent = 'E-mail copiado!';
+  } catch {
+    toast.textContent = btn.dataset.copy;
+  }
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}));
+
+document.getElementById('year').textContent = new Date().getFullYear();
