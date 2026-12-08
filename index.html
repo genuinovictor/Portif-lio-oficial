@@ -7,7 +7,7 @@
   <meta name="description" content="Portfólio de João Victor Genuino da Silva: sistemas web full stack com Django, Vue, Next.js e análise de dados com SQL e BI.">
   <meta name="theme-color" content="#0a0c10">
   <meta property="og:title" content="João Victor Genuino | Desenvolvedor Full Stack & Dados">
-  <meta property="og:description" content="Sistemas web completos e análises de dados que viram decisão.">
+  <meta property="og:description" content="Sistemas web, APIs e análises de dados que viram decisão.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://portif-lio-oficial.vercel.app/">
   <meta property="og:image" content="https://portif-lio-oficial.vercel.app/imagens/og.jpg">
@@ -54,7 +54,7 @@
           <h1 class="reveal">Sistemas web completos e dados que viram <span class="hl">decisão</span>.</h1>
           <p class="lead reveal">
             Sou <strong>João Victor Genuino</strong>, desenvolvedor full stack e analista de dados na Paraíba.
-            Construo plataformas do banco de dados à interface, com Django, Vue, Next.js e SQL, para gente de verdade usar no dia a dia.
+            Construo plataformas do banco de dados à interface, com Django, Vue, Next.js e SQL, além de APIs em Go e Java e análises de dados em Python, para gente de verdade usar no dia a dia.
           </p>
           <div class="hero-actions reveal">
             <a href="#projetos" class="btn btn-primary">Ver projetos
@@ -63,9 +63,9 @@
             <a href="#contato" class="btn btn-ghost">Falar comigo</a>
           </div>
           <dl class="stats reveal">
-            <div><dt>5</dt><dd>projetos reais</dd></div>
+            <div><dt>11</dt><dd>projetos</dd></div>
             <div><dt>2</dt><dd>sistemas para a EMPAER</dd></div>
-            <div><dt>ADS</dt><dd>+ pós em BI</dd></div>
+            <div><dt>4</dt><dd>linguagens</dd></div>
           </dl>
         </div>
         <div class="hero-visual reveal" aria-hidden="true">
@@ -74,15 +74,15 @@
 <pre><code><span class="k">const</span> <span class="v">joao</span> = {
   <span class="p">papel</span>: <span class="s">'Full stack + Dados'</span>,
   <span class="p">formacao</span>: <span class="s">'ADS · pós em BI'</span>,
-  <span class="p">backend</span>: [<span class="s">'Django'</span>, <span class="s">'Node'</span>],
+  <span class="p">backend</span>: [<span class="s">'Django'</span>, <span class="s">'Go'</span>, <span class="s">'Spring'</span>],
   <span class="p">frontend</span>: [<span class="s">'Vue'</span>, <span class="s">'Next.js'</span>],
-  <span class="p">dados</span>: [<span class="s">'SQL'</span>, <span class="s">'BI'</span>],
+  <span class="p">dados</span>: [<span class="s">'SQL'</span>, <span class="s">'pandas'</span>, <span class="s">'BI'</span>],
   <span class="p">disponivel</span>: <span class="b">true</span>,
 };</code></pre>
           </div>
           <div class="float-card fc-1">
             <span class="fc-dot"></span>
-            <code>5 projetos reais</code>
+            <code>11 projetos · 6 open source</code>
           </div>
           <div class="float-card fc-2">
             <svg viewBox="0 0 64 24"><polyline points="0,20 10,16 20,18 30,10 40,12 50,5 64,3"/></svg>
@@ -98,13 +98,14 @@
         <div class="sec-head reveal">
           <p class="kicker">01 / Projetos</p>
           <h2>O que eu construí</h2>
-          <p>Projetos reais, em uso ou em desenvolvimento ativo. Alguns são sistemas de clientes, por isso o código fica em repositório privado.</p>
+          <p>Sistemas em produção para a EMPAER, com código privado, e projetos open source com código aberto, testes automatizados e documentação, em Python, Go, Java e JavaScript.</p>
         </div>
 
         <div class="filters reveal" role="tablist" aria-label="Filtrar projetos">
           <button class="filter active" data-filter="all" role="tab" aria-selected="true">Todos</button>
           <button class="filter" data-filter="web" role="tab" aria-selected="false">Sistemas web</button>
           <button class="filter" data-filter="dados" role="tab" aria-selected="false">Dados</button>
+          <button class="filter" data-filter="api" role="tab" aria-selected="false">APIs</button>
         </div>
 
         <div class="projects">
@@ -154,6 +155,103 @@
             </div>
           </article>
 
+          <!-- Transparência PB -->
+          <article class="project reveal" data-cat="dados web">
+            <div class="p-visual shot">
+              <img src="imagens/projetos/transparencia-pb.webp" alt="Painel Transparência PB com gastos do Governo da Paraíba" loading="lazy" width="1280" height="720">
+            </div>
+            <div class="p-body">
+              <div class="p-meta"><span class="badge live">No ar</span><span class="year">2026</span></div>
+              <h3>Transparência PB</h3>
+              <p>Para onde vai o dinheiro público da Paraíba? Painel com os gastos do Governo do Estado e dos 223 municípios por área, consultando ao vivo a API do Tesouro Nacional, com comparação por habitante e exportação para Excel.</p>
+              <ul class="tags"><li>JavaScript</li><li>Chart.js</li><li>API SICONFI</li><li>Vercel</li><li>Testes</li></ul>
+              <div class="p-links">
+                <a href="https://transparencia-pb.vercel.app" target="_blank" rel="noopener" class="link">Ver ao vivo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                <a href="https://github.com/genuinovictor/transparencia-pb" target="_blank" rel="noopener" class="link muted">Código</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Clima x Safra -->
+          <article class="project reveal" data-cat="dados">
+            <div class="p-visual shot">
+              <img src="imagens/projetos/clima-safra.webp" alt="Gráfico de chuva e perda de safra na Paraíba" loading="lazy" width="1280" height="720">
+            </div>
+            <div class="p-body">
+              <div class="p-meta"><span class="badge">Open source</span><span class="year">2026</span></div>
+              <h3>Clima x Safra</h3>
+              <p>Cruza 20 anos de safra de feijão e milho dos 223 municípios com chuva de satélite da NASA. Mostra que seca forte faz perder 65% da área plantada e treina um modelo que prevê perdas melhor que a média histórica.</p>
+              <ul class="tags"><li>Python</li><li>pandas</li><li>statsmodels</li><li>scikit-learn</li><li>SQL</li><li>Jupyter</li></ul>
+              <div class="p-links">
+                <a href="https://github.com/genuinovictor/clima-safra-pb" target="_blank" rel="noopener" class="link">Código e análise <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Agro PB em Dados -->
+          <article class="project reveal" data-cat="dados">
+            <div class="p-visual shot">
+              <img src="imagens/projetos/agro-pb.webp" alt="Gráfico do valor da produção agrícola na Paraíba" loading="lazy" width="1280" height="720">
+            </div>
+            <div class="p-body">
+              <div class="p-meta"><span class="badge">Open source</span><span class="year">2026</span></div>
+              <h3>Agro PB em Dados</h3>
+              <p>Pipeline ETL que coleta dados do IBGE sobre as lavouras da Paraíba, valida a qualidade, organiza num modelo dimensional em SQL e entrega gráficos e um dashboard. Tem retentativas e snapshot para nunca quebrar se a API cair.</p>
+              <ul class="tags"><li>Python</li><li>pandas</li><li>SQLite</li><li>SQL</li><li>Streamlit</li><li>GitHub Actions</li></ul>
+              <div class="p-links">
+                <a href="https://github.com/genuinovictor/agro-pb-pipeline" target="_blank" rel="noopener" class="link">Código <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Help Desk -->
+          <article class="project reveal" data-cat="web">
+            <div class="p-visual shot">
+              <img src="imagens/projetos/helpdesk.webp" alt="Painel de indicadores do Help Desk" loading="lazy" width="1280" height="720">
+            </div>
+            <div class="p-body">
+              <div class="p-meta"><span class="badge">Open source</span><span class="year">2026</span></div>
+              <h3>Help Desk</h3>
+              <p>Sistema de chamados com prazo de atendimento (SLA) automático, três perfis de acesso, notas internas, histórico completo e painel de indicadores para a gestão. Sobe com um comando via Docker, já com dados de demonstração.</p>
+              <ul class="tags"><li>Django</li><li>DRF</li><li>Vue 3</li><li>Chart.js</li><li>Docker</li><li>Nginx</li></ul>
+              <div class="p-links">
+                <a href="https://github.com/genuinovictor/helpdesk-django-vue" target="_blank" rel="noopener" class="link">Código <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Go Wallet API -->
+          <article class="project reveal" data-cat="api">
+            <div class="p-visual shot">
+              <img src="imagens/projetos/go-wallet.webp" alt="Terminal com testes da Go Wallet API" loading="lazy" width="1280" height="720">
+            </div>
+            <div class="p-body">
+              <div class="p-meta"><span class="badge">Open source</span><span class="year">2026</span></div>
+              <h3>Go Wallet API</h3>
+              <p>Carteira digital em Go puro, sem dependências: transferências seguras sob concorrência, idempotência contra cobrança em dobro e persistência por write-ahead log. Testada com o detector de race condition.</p>
+              <ul class="tags"><li>Go</li><li>REST</li><li>Concorrência</li><li>Docker</li><li>GitHub Actions</li></ul>
+              <div class="p-links">
+                <a href="https://github.com/genuinovictor/go-wallet-api" target="_blank" rel="noopener" class="link">Código <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bolsistas API -->
+          <article class="project reveal" data-cat="api">
+            <div class="p-visual shot">
+              <img src="imagens/projetos/bolsistas-api.webp" alt="Endpoints e resposta da Bolsistas API" loading="lazy" width="1280" height="720">
+            </div>
+            <div class="p-body">
+              <div class="p-meta"><span class="badge">Open source</span><span class="year">2026</span></div>
+              <h3>Bolsistas API</h3>
+              <p>API REST em Java para programas de bolsa: CPF validado e mascarado (LGPD), ciclo de vida do bolsista e folha mensal proporcional e idempotente. Banco versionado com Flyway, documentação Swagger e testes de integração.</p>
+              <ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>JPA</li><li>PostgreSQL</li><li>Flyway</li><li>Swagger</li></ul>
+              <div class="p-links">
+                <a href="https://github.com/genuinovictor/bolsistas-api-spring" target="_blank" rel="noopener" class="link">Código <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </div>
+            </div>
+          </article>
+
           <!-- Portfólio de dados -->
           <article class="project reveal" data-cat="dados">
             <div class="p-visual v-line" aria-hidden="true">
@@ -190,7 +288,6 @@
               <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Apps Script</li><li>Google Sheets</li></ul>
               <div class="p-links">
                 <a href="https://projeto-giselle.vercel.app" target="_blank" rel="noopener" class="link">Ver ao vivo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-                <a href="https://github.com/genuinovictor/projeto-giselle" target="_blank" rel="noopener" class="link muted">Código</a>
               </div>
             </div>
           </article>
@@ -214,15 +311,15 @@
           </div>
           <div class="stack-card reveal">
             <h3><span class="ic">◨</span>Back-end</h3>
-            <ul class="chips"><li>Python</li><li>Django</li><li>Django REST</li><li>Node.js</li><li>Prisma</li><li>JWT</li><li>OpenAPI</li></ul>
+            <ul class="chips"><li>Python</li><li>Django</li><li>Django REST</li><li>Go</li><li>Java</li><li>Spring Boot</li><li>Node.js</li><li>Prisma</li><li>JWT</li><li>OpenAPI</li></ul>
           </div>
           <div class="stack-card reveal">
             <h3><span class="ic">◩</span>Dados & BI</h3>
-            <ul class="chips"><li>SQL</li><li>PostgreSQL</li><li>Modelagem de dados</li><li>Chart.js</li><li>Leaflet</li><li>Excel / openpyxl</li><li>Estatística</li></ul>
+            <ul class="chips"><li>SQL</li><li>PostgreSQL</li><li>pandas</li><li>scikit-learn</li><li>statsmodels</li><li>Modelagem de dados</li><li>Chart.js</li><li>Leaflet</li><li>Excel / openpyxl</li><li>Estatística</li></ul>
           </div>
           <div class="stack-card reveal">
             <h3><span class="ic">◪</span>Infra & entrega</h3>
-            <ul class="chips"><li>Docker</li><li>Nginx</li><li>Gunicorn</li><li>Vercel</li><li>Neon</li><li>Git & GitHub</li></ul>
+            <ul class="chips"><li>Docker</li><li>Nginx</li><li>Gunicorn</li><li>Vercel</li><li>Neon</li><li>Flyway</li><li>GitHub Actions</li><li>Git & GitHub</li></ul>
           </div>
         </div>
       </div>
