@@ -38,6 +38,7 @@ async function carregarEstado() {
   });
   if (ok) {
     montarSelectAnos();
+    $("#ano-estado").value = String(anosOrdenados().at(-1)); // abre no ano mais recente publicado
     renderEstado();
     status(`Dados ao vivo do Tesouro Nacional · ${ok} exercícios`, "ao-vivo");
   } else {
