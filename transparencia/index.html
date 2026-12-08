@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transparência PB · Para onde vai o dinheiro público da Paraíba</title>
+  <meta name="description" content="Painel interativo com os gastos do Governo da Paraíba e dos 223 municípios por área, com dados ao vivo do Tesouro Nacional (SICONFI).">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <p class="sobretitulo">Painel de dados abertos</p>
+      <h1>Para onde vai o dinheiro público da Paraíba?</h1>
+      <p class="lead">Gastos do Governo do Estado e dos 223 municípios por área (saúde, educação, segurança...), direto da base oficial do Tesouro Nacional.</p>
+      <span id="status" class="status carregando">Carregando dados…</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="abas" role="tablist">
+      <button class="aba ativa" data-aba="estado" role="tab">Governo do Estado</button>
+      <button class="aba" data-aba="municipios" role="tab">Comparar municípios</button>
+    </nav>
+
+    <section id="aba-estado" class="painel-aba">
+      <div class="filtros">
+        <label>Ano <select id="ano-estado"></select></label>
+      </div>
+      <div class="kpis" id="kpis-estado"></div>
+      <div class="grade-2">
+        <article class="cartao">
+          <h2>As 10 áreas com maior gasto</h2>
+          <p class="nota">Despesa liquidada no ano</p>
+          <div class="grafico"><canvas id="g-ranking"></canvas></div>
+        </article>
+        <article class="cartao">
+          <h2>Evolução das principais áreas</h2>
+          <p class="nota">Valores nominais, em R$ bilhões</p>
+          <div class="grafico"><canvas id="g-evolucao"></canvas></div>
+        </article>
+      </div>
+      <article class="cartao">
+        <div class="cartao-topo">
+          <div>
+            <h2>Todas as áreas</h2>
+            <p class="nota">Clique no cabeçalho para ordenar</p>
+          </div>
+          <button id="baixar-csv" class="botao">Baixar CSV</button>
+        </div>
+        <div class="tabela-wrap"><table id="tabela-estado"></table></div>
+      </article>
+    </section>
+
+    <section id="aba-municipios" class="painel-aba oculto">
+      <div class="filtros">
+        <label>Município A <select id="mun-a"></select></label>
+        <label>Município B <select id="mun-b"></select></label>
+        <label>Ano <select id="ano-mun"></select></label>
+      </div>
+      <div class="kpis" id="kpis-mun"></div>
+      <article class="cartao">
+        <h2>Gasto por habitante nas principais áreas</h2>
+        <p class="nota">Comparar por habitante permite colocar cidades grandes e pequenas lado a lado</p>
+        <div class="grafico alto"><canvas id="g-comparacao"></canvas></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="rodape container">
+    <p>Fonte: Tesouro Nacional, <a href="https://siconfi.tesouro.gov.br" target="_blank" rel="noopener">SICONFI</a>, Declaração de Contas Anuais (Anexo I-E), despesas liquidadas por função. Valores nominais.</p>
+    <p>Feito por <a href="https://www.linkedin.com/in/joaovictorgenuino/" target="_blank" rel="noopener">João Victor Genuino</a> · <a href="https://github.com/genuinovictor/transparencia-pb" target="_blank" rel="noopener">código no GitHub</a></p>
+  </footer>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
