@@ -20,6 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
+  <script defer src="terminal.js"></script>
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -33,6 +34,7 @@
       </a>
       <nav aria-label="Principal">
         <ul class="nav-links" id="navLinks">
+          <li><a href="#terminal">Terminal</a></li>
           <li><a href="#projetos">Projetos</a></li>
           <li><a href="#stack">Stack</a></li>
           <li><a href="#sobre">Sobre</a></li>
@@ -60,7 +62,7 @@
             <a href="#projetos" class="btn btn-primary">Ver projetos
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a href="#contato" class="btn btn-ghost">Falar comigo</a>
+            <a href="#terminal" class="btn btn-ghost">Testar no terminal</a>
           </div>
           <dl class="stats reveal">
             <div><dt>11</dt><dd>projetos</dd></div>
@@ -92,11 +94,40 @@
       </div>
     </section>
 
+    <!-- ================= TERMINAL ================= -->
+    <section class="section" id="terminal">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="kicker">01 / Terminal</p>
+          <h2>Teste como eu penso</h2>
+          <p>Em vez de ler o que eu digo que sei fazer, rode. Os comandos executam regras que estão no código dos meus projetos e mostram as decisões e os limites de cada um. Comece pelo <code>desafio</code>.</p>
+        </div>
+        <div class="term reveal" id="term">
+          <div class="term-screen">
+            <div class="code-top"><span></span><span></span><span></span><em>visitante@joao: ~</em></div>
+            <div class="term-out" id="termOut" role="log" aria-live="polite" aria-label="Saída do terminal"></div>
+            <form class="term-form" id="termForm" autocomplete="off">
+              <label for="termInput" class="t-prompt">visitante@joao:~$</label>
+              <input id="termInput" class="term-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" aria-label="Digite um comando" placeholder="digite ajuda">
+            </form>
+          </div>
+          <div class="term-chips" aria-label="Atalhos">
+            <button type="button" data-cmd="desafio">desafio</button>
+            <button type="button" data-cmd="como-penso">como-penso</button>
+            <button type="button" data-cmd="corrida sem-lock">corrida sem-lock</button>
+            <button type="button" data-cmd="folha 2500 2026-11-16">folha 2500 2026-11-16</button>
+            <button type="button" data-cmd="decisoes clima-safra">decisoes clima-safra</button>
+            <button type="button" data-cmd="ajuda">ajuda</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= PROJETOS ================= -->
     <section class="section" id="projetos">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="kicker">01 / Projetos</p>
+          <p class="kicker">02 / Projetos</p>
           <h2>O que eu construí</h2>
           <p>Sistemas em produção para a EMPAER, com código privado, e projetos open source com código aberto, testes automatizados e documentação, em Python, Go, Java e JavaScript.</p>
         </div>
@@ -300,7 +331,7 @@
     <section class="section alt" id="stack">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="kicker">02 / Stack</p>
+          <p class="kicker">03 / Stack</p>
           <h2>Ferramentas que uso nos projetos</h2>
           <p>Tudo o que aparece aqui está em pelo menos um dos projetos acima.</p>
         </div>
@@ -329,7 +360,7 @@
     <section class="section" id="sobre">
       <div class="wrap about">
         <div class="sec-head reveal">
-          <p class="kicker">03 / Sobre</p>
+          <p class="kicker">04 / Sobre</p>
           <h2>Do banco de dados à tela, com foco em quem usa</h2>
         </div>
         <div class="about-body reveal">
@@ -348,7 +379,7 @@
     <section class="section" id="contato">
       <div class="wrap">
         <div class="contact-card reveal">
-          <p class="kicker">04 / Contato</p>
+          <p class="kicker">05 / Contato</p>
           <h2>Vamos construir algo juntos?</h2>
           <p>Estou aberto a oportunidades como desenvolvedor full stack ou analista de dados, e a projetos sob medida. A forma mais rápida de falar comigo é por e-mail ou WhatsApp.</p>
           <div class="contact-actions">
