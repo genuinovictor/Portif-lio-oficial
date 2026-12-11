@@ -33,7 +33,7 @@ if ('IntersectionObserver' in window) {
 }
 
 // Link ativo na navegação
-const sections = ['projetos', 'stack', 'sobre', 'contato'].map(id => document.getElementById(id));
+const sections = ['terminal', 'projetos', 'stack', 'sobre', 'contato'].map(id => document.getElementById(id));
 const navAnchors = links.querySelectorAll('a');
 if ('IntersectionObserver' in window) {
   const spy = new IntersectionObserver(entries => {
