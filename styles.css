@@ -419,3 +419,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .term-form { padding: 12px 14px 14px; font-size: 16px; }
   .term-form .t-prompt { font-size: .78rem; }
 }
+.term[hidden], .term-launch[hidden] { display: none; }
+.term-launch { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; }
+.term-hint { color: var(--muted); font-size: .95rem; }
+.term .term-chips { margin: 0 0 14px; }
+.term-chips button { color: var(--text); }
+.term-chips button[data-cmd="desafio"] { color: #06140f; background: var(--accent); border-color: var(--accent); }
+.term-chips button[data-cmd="desafio"]:hover { color: #06140f; background: var(--text); }
+.term-close { margin-top: 14px; font-family: var(--mono); font-size: .8rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.term-close:hover { color: var(--text); }
+@media (max-width: 560px) { .term-launch .btn { width: 100%; justify-content: center; } }

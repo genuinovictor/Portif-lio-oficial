@@ -34,7 +34,7 @@
       </a>
       <nav aria-label="Principal">
         <ul class="nav-links" id="navLinks">
-          <li><a href="#terminal">Terminal</a></li>
+          <li><a href="#terminal" data-open-term>Terminal</a></li>
           <li><a href="#projetos">Projetos</a></li>
           <li><a href="#stack">Stack</a></li>
           <li><a href="#sobre">Sobre</a></li>
@@ -62,7 +62,7 @@
             <a href="#projetos" class="btn btn-primary">Ver projetos
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a href="#terminal" class="btn btn-ghost">Testar no terminal</a>
+            <a href="#terminal" class="btn btn-ghost" data-open-term>Ver terminal</a>
           </div>
           <dl class="stats reveal">
             <div><dt>11</dt><dd>projetos</dd></div>
@@ -100,9 +100,25 @@
         <div class="sec-head reveal">
           <p class="kicker">01 / Terminal</p>
           <h2>Teste como eu penso</h2>
-          <p>Em vez de ler o que eu digo que sei fazer, rode. Os comandos executam regras que estão no código dos meus projetos e mostram as decisões e os limites de cada um. Comece pelo <code>desafio</code>.</p>
+          <p>Em vez de ler o que eu digo que sei fazer, rode. Os comandos executam regras que estão no código dos meus projetos e mostram as decisões e os limites de cada um. Abra e responda ao primeiro desafio.</p>
         </div>
-        <div class="term reveal" id="term">
+        <div class="term-launch reveal" id="termLaunch">
+          <button type="button" class="btn btn-primary" id="termOpen" aria-controls="term" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12 17h7"/></svg>
+            Ver terminal
+          </button>
+          <span class="term-hint">Abre com um desafio real esperando a sua resposta.</span>
+        </div>
+        <div class="term" id="term" hidden>
+          <div class="term-chips" aria-label="Comandos principais">
+            <button type="button" data-cmd="desafio">desafio</button>
+            <button type="button" data-cmd="como-penso">como-penso</button>
+            <button type="button" data-cmd="corrida sem-lock">corrida sem-lock</button>
+            <button type="button" data-cmd="folha 2500 2026-11-16">folha 2500 2026-11-16</button>
+            <button type="button" data-cmd="decisoes clima-safra">decisoes clima-safra</button>
+            <button type="button" data-cmd="projetos">projetos</button>
+            <button type="button" data-cmd="ajuda">ajuda</button>
+          </div>
           <div class="term-screen">
             <div class="code-top"><span></span><span></span><span></span><em>visitante@joao: ~</em></div>
             <div class="term-out" id="termOut" role="log" aria-live="polite" aria-label="Saída do terminal"></div>
@@ -111,14 +127,7 @@
               <input id="termInput" class="term-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" aria-label="Digite um comando" placeholder="digite ajuda">
             </form>
           </div>
-          <div class="term-chips" aria-label="Atalhos">
-            <button type="button" data-cmd="desafio">desafio</button>
-            <button type="button" data-cmd="como-penso">como-penso</button>
-            <button type="button" data-cmd="corrida sem-lock">corrida sem-lock</button>
-            <button type="button" data-cmd="folha 2500 2026-11-16">folha 2500 2026-11-16</button>
-            <button type="button" data-cmd="decisoes clima-safra">decisoes clima-safra</button>
-            <button type="button" data-cmd="ajuda">ajuda</button>
-          </div>
+          <button type="button" class="term-close" id="termClose" aria-controls="term">Fechar terminal</button>
         </div>
       </div>
     </section>

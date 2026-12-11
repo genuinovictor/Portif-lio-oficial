@@ -336,8 +336,8 @@
   function mostrarDesafio(i) {
     desafioAtual = DESAFIOS[i];
     print('', `*Desafio ${i + 1}/${DESAFIOS.length}.* ${desafioAtual.titulo}`, 'O que você faria?');
-    desafioAtual.opcoes.forEach(o => print('  ' + o));
-    print('~Digite a, b ou c.~');
+    desafioAtual.opcoes.forEach(o => print(`  [${o[0]}]${o.slice(1)}`));
+    print('~Clique na letra ou digite a, b ou c.~');
   }
 
   function responder(letra) {
@@ -656,9 +656,34 @@
     if (e.target.closest('.term-screen') && !window.getSelection().toString()) input.focus({ preventScroll: true });
   });
 
+  // Abrir e fechar: o terminal fica escondido até o visitante pedir
+  const launch = document.getElementById('termLaunch');
+  const openBtn = document.getElementById('termOpen');
+  const closeBtn = document.getElementById('termClose');
+  let abriuAntes = false;
+  function abrir({ focar = true } = {}) {
+    if (!root.hidden) return;
+    root.hidden = false;
+    launch.hidden = true;
+    openBtn.setAttribute('aria-expanded', 'true');
+    if (!abriuAntes) { abriuAntes = true; run('desafio'); }
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (focar && window.matchMedia('(hover: hover)').matches) input.focus({ preventScroll: true });
+  }
+  function fechar() {
+    root.hidden = true;
+    launch.hidden = false;
+    openBtn.setAttribute('aria-expanded', 'false');
+    openBtn.focus({ preventScroll: true });
+  }
+  openBtn.addEventListener('click', () => abrir());
+  closeBtn.addEventListener('click', fechar);
+  document.querySelectorAll('a[data-open-term]').forEach(a => a.addEventListener('click', () => abrir()));
+
   // Boas-vindas
   print('*Portfólio bom é o que prova, não o que promete.*',
     'Este terminal roda regras que estão no código dos meus projetos. Teste, discorde, quebre.',
     '',
-    'Comece por [desafio], veja [como-penso] ou digite [ajuda].');
+    'Use os botões acima, clique nos comandos em azul ou digite [ajuda].');
+  if (location.hash === '#terminal') abrir({ focar: false });
 })();
