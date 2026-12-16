@@ -176,6 +176,21 @@
       prova: 'Com chuva 40% abaixo da média, 65% da área plantada não é colhida; em ano normal, menos de 5%. Testes de dados, interpolação e modelo.',
       link: 'https://github.com/genuinovictor/clima-safra-pb',
     },
+    'licitacoes-pb': {
+      nome: 'Lakehouse de Compras Públicas PB', stack: 'PySpark, Delta Lake, dbt, AWS (S3, Glue, Athena), Terraform, Databricks',
+      problema: 'As compras públicas da Paraíba estão no PNCP, mas espalhadas numa API paginada e instável, com registros retificados e dados de pessoas físicas.',
+      decisoes: [
+        'Arquitetura medalhão: a bronze guarda o JSON bruto, então uma mudança na API nunca perde dado e tudo pode ser reprocessado.',
+        'Silver em Delta com *MERGE* pela chave e versão mais recente: o PNCP republica retificações e só a última fica.',
+        'CPF de pessoa física mascarado antes do consumo, com regra de qualidade e teste do dbt que barram qualquer CPF completo (LGPD).',
+      ],
+      tradeoffs: [
+        'Camada serving em Parquet simples para qualquer motor ler (Athena, DuckDB, Power BI), mesmo duplicando a silver.',
+        'Infra na AWS por Terraform com OIDC: nenhuma chave guardada no GitHub, papel restrito à branch main.',
+      ],
+      prova: 'CI roda os testes em Parquet e em Delta, o dbt com 36 modelos e testes, e terraform validate a cada push.',
+      link: 'https://github.com/genuinovictor/licitacoes-pb-lakehouse',
+    },
     'agro-pb': {
       nome: 'Agro PB em Dados', stack: 'Python, pandas, SQLite, SQL, Streamlit',
       problema: 'Dados oficiais da agricultura da Paraíba espalhados em tabelas difíceis de consultar. A ideia veio do trabalho na EMPAER.',
